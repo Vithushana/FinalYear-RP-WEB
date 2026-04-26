@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VoiceUp - Smart Civic Issue Reporting Platform project website" />
+  <title>VoiceUp | Smart Civic Issue Reporting Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <h1>VoiceUp</h1>
+        <p>Smart Civic Issue Reporting Platform</p>
+      </div>
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#domain">Domain</a>
+        <a href="#components">Components</a>
+        <a href="#progress">Progress</a>
+        <a href="#milestones">Milestones</a>
+        <a href="#documents">Documents</a>
+        <a href="#slides">Links</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="container">
+        <h2>VoiceUp Project Showcase</h2>
+        <p>
+          VoiceUp is a smart civic issue reporting platform for reliable urban complaint management. Citizens can submit
+          road and garbage complaints with text, image, and location evidence, while our AI pipeline validates submissions
+          before they reach officers.
+        </p>
+        <div class="hero-grid">
+          <article class="card">
+            <h3>Project ID</h3>
+            <p>25-26J-186</p>
+          </article>
+          <article class="card">
+            <h3>Degree</h3>
+            <p>B.Sc. (Hons) in IT - SLIIT</p>
+          </article>
+          <article class="card">
+            <h3>Status</h3>
+            <p>Final Year Project - Submission Ready</p>
+          </article>
+          <article class="card">
+            <h3>Repository</h3>
+            <p><a href="https://github.com/Vithushana/FinalYear-RP-VoiceUp" target="_blank" rel="noopener noreferrer">github.com/Vithushana/FinalYear-RP-VoiceUp</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="domain" class="section">
+      <div class="container">
+        <h2>Domain</h2>
+        <div class="grid-two">
+          <article class="card">
+            <h3>Literature Survey</h3>
+            <p>
+              Prior work in civic systems supports complaint collection and routing, but often lacks integrated moderation,
+              authenticity checks, and explainable prioritization. Recent studies in YOLO-based detection, text moderation,
+              and GIS analytics provide the technical foundation for VoiceUp.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Research Gap</h3>
+            <p>
+              Existing platforms generally do not combine relevance filtering, abuse/privacy protection,
+              AI-vs-real image verification, road repair estimation, and GIS-text priority scoring in one practical pipeline.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Research Problem</h3>
+            <p>
+              Municipal teams receive high volumes of low-quality or unsafe complaints. Manual verification is slow,
+              inconsistent, and not scalable. A reliable, explainable automation layer is needed for trustworthy intake and triage.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Research Objectives</h3>
+            <ul>
+              <li>Filter irrelevant, abusive, and privacy-violating submissions.</li>
+              <li>Detect AI-generated complaint images.</li>
+              <li>Assess road damage severity and estimate repair effort.</li>
+              <li>Prioritize complaints using text + GIS context.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subheading">Methodology</h3>
+        <p>
+          The system follows a modular AI pipeline: submission -> moderation -> verification -> prioritization -> dashboard routing.
+          Early rejection reduces processing cost and protects data quality before governance workflows.
+        </p>
+
+        <h3 class="subheading">Technologies Used</h3>
+        <div class="chips">
+          <span>Python</span>
+          <span>Flask / FastAPI</span>
+          <span>React + TypeScript</span>
+          <span>Flutter</span>
+          <span>YOLOv8</span>
+          <span>DistilBERT</span>
+          <span>ResNet-50</span>
+          <span>Random Forest</span>
+          <span>GIS (OSM / Overpass)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="components" class="section alt">
+      <div class="container">
+        <h2>Team Components</h2>
+        <p>Each member built a dedicated module and integrated it into one complaint-processing flow.</p>
+        <div class="grid-team">
+          <article class="card">
+            <h3>Harishram M (IT22132178)</h3>
+            <p><strong>Component:</strong> Relevance and Abuse Filtration</p>
+            <p><strong>What it does:</strong> Uses YOLO-based image checks and DistilBERT text moderation to reject abusive, irrelevant, or privacy-violating submissions before they proceed.</p>
+            <p><strong>Service:</strong> Flask microservice on port 5001.</p>
+          </article>
+          <article class="card">
+            <h3>Vithushana Nirmaleswaran (IT22922298)</h3>
+            <p><strong>Component:</strong> AI Authenticity and Garbage Evidence Extraction</p>
+            <p><strong>What it does:</strong> Uses a fine-tuned ResNet-50 model to classify road images as AI or real, and performs garbage detection with localized visual evidence.</p>
+            <p><strong>Service:</strong> Unified component service on port 5002.</p>
+          </article>
+          <article class="card">
+            <h3>Jinumena Sarma V (IT22267436)</h3>
+            <p><strong>Component:</strong> Complaint Priority Analysis (GIS + Text)</p>
+            <p><strong>What it does:</strong> Combines text severity, GIS context, and recurrence signals to generate an explainable priority score and officer decision support output.</p>
+            <p><strong>Service:</strong> FastAPI engine with Flask bridge for integration.</p>
+          </article>
+          <article class="card">
+            <h3>Tharsan R (IT22060808)</h3>
+            <p><strong>Component:</strong> Automated Road Damage Assessment and Repair Estimation</p>
+            <p><strong>What it does:</strong> Performs road damage analysis, severity structuring, and repair planning outputs including budget and man-hour estimation for authority action planning.</p>
+            <p><strong>Service:</strong> Planned integration microservice on port 5004.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress" class="section">
+      <div class="container">
+        <h2>Project Progress</h2>
+        <div class="grid-two">
+          <article class="card">
+            <h3>Completed</h3>
+            <ul>
+              <li>Project Proposal completed</li>
+              <li>Progress Presentation 1 completed</li>
+              <li>Progress Presentation 2 completed</li>
+              <li>Final Report prepared and packaged</li>
+              <li>Component integration pipeline demonstrated</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Current Status</h3>
+            <p><strong>Final Presentation:</strong> Pending / not yet conducted</p>
+            <p><strong>PP2 Marks:</strong> Not published yet</p>
+            <p><strong>Submission Package:</strong> Ready for upload and deployment link sharing</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="milestones" class="section alt">
+      <div class="container">
+        <h2>Milestones</h2>
+        <p>Select an assessment to view details.</p>
+
+        <label for="milestoneSelect" class="visually-hidden">Milestone selection</label>
+        <select id="milestoneSelect" class="dropdown" aria-label="Milestone selection">
+          <option value="proposal">Project Proposal</option>
+          <option value="pp1">Progress Presentation 1</option>
+          <option value="pp2">Progress Presentation 2</option>
+          <option value="final">Final Assessment</option>
+          <option value="viva">Viva</option>
+        </select>
+
+        <article id="milestoneCard" class="card milestone-card"></article>
+      </div>
+    </section>
+
+    <section id="documents" class="section">
+      <div class="container">
+        <h2>Documents</h2>
+        <p>Final submission documents.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Status</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VoiceUp Final Report</td>
+                <td>Available</td>
+                <td><a href="docs/voiceup_final_report_v4.docx">Open</a></td>
+              </tr>
+              <tr>
+                <td>Conference Paper Final</td>
+                <td>Available</td>
+                <td><a href="docs/VoiceUp__A_Smart_Civic_Issue_Reporting_Platform_for_Reliable_Urban_Complaint_Management%20(2)%20(1).pdf">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="slides" class="section alt">
+      <div class="container">
+        <h2>Presentation Links</h2>
+        <ul class="slide-list">
+          <li><strong>Progress Presentation 1:</strong> <a href="https://www.canva.com/design/DAGyNGkd-zs/2eaABX0kanC2TTBfQBUD7g/edit" target="_blank" rel="noopener noreferrer">Open Canva link</a></li>
+          <li><strong>Progress Presentation 2:</strong> <a href="https://www.canva.com/design/DAG9PRQwY1k/RvYC0uiwWCaryXZmJN0gQQ/edit" target="_blank" rel="noopener noreferrer">Open Canva link</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <div class="grid-two">
+          <article class="card">
+            <h3>Project Team Contact</h3>
+            <p><strong>Email:</strong> IT22132178@my.sliit.lk</p>
+            <p><strong>Department:</strong> Department of Information Technology, SLIIT</p>
+          </article>
+          <article class="card">
+            <h3>Academic Team</h3>
+            <p><strong>Supervisor:</strong> Sanvitha Kasthuriarachchi (sanvitha.k@sliit.lk)</p>
+            <p><strong>Co-Supervisor:</strong> Karthiga Rajendran (karthiga.r@sliit.lk)</p>
+            <a class="btn" href="mailto:IT22132178@my.sliit.lk?subject=%5BVoiceUp%20Project%5D%20Inquiry">Contact Project Team</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>VoiceUp Project Website | SLIIT | 2025/2026</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
